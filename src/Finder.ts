@@ -151,6 +151,7 @@ export class FrontifyFinder {
         this.iFrame?.contentWindow?.postMessage(
             {
                 version,
+                clientId: this.token.clientId,
                 token: this.accessToken,
                 supports: {
                     cancel: true,
