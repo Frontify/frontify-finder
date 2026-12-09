@@ -4,6 +4,14 @@ export function getFinderStoragePrefix(): string {
     return 'FRONTIFY_FINDER';
 }
 
+export function normalizeDomain(domain: string): string {
+    return domain
+        .trim()
+        .replace(/^https?:\/\//i, '')
+        .replace(/\/+$/, '')
+        .toLowerCase();
+}
+
 export function computeStorageKey(clientId: string): string {
     return `${getFinderStoragePrefix()}-${clientId}`;
 }
