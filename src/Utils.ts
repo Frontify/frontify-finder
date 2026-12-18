@@ -5,11 +5,15 @@ export function getFinderStoragePrefix(): string {
 }
 
 export function normalizeDomain(domain: string): string {
-    return domain
-        .trim()
-        .replace(/^https?:\/\//i, '')
-        .replace(/\/+$/, '')
-        .toLowerCase();
+    const withoutProtocol = domain.trim().replace(/^https?:\/\//i, '');
+
+    // Strip trailing slashes without a regex: /\/+$/ backtracks quadratically on long runs of '/'.
+    let end = withoutProtocol.length;
+    while (end > 0 && withoutProtocol.charCodeAt(end - 1) === 47) {
+        end--;
+    }
+
+    return withoutProtocol.slice(0, end).toLowerCase();
 }
 
 export function computeStorageKey(clientId: string): string {
